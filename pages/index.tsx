@@ -1,115 +1,139 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// pages/index.js
+"use client";
+import Head from "next/head";
+import {
+  UserPlus,
+  LogOut,
+  CalendarClock,
+  FileWarning,
+  PlusCircle,
+  CheckCircle,
+  Upload,
+  GraduationCap,
+} from "lucide-react";
 
 export default function Home() {
+  const cardData = [
+    { label: "New Joiners", count: 5, icon: <UserPlus className="text-green-500" /> },
+    { label: "Upcoming Exits", count: 2, icon: <LogOut className="text-red-500" /> },
+    { label: "Pending Leave Requests", count: 3, icon: <CalendarClock className="text-yellow-500" /> },
+    { label: "Document Expiring", count: 4, icon: <FileWarning className="text-orange-500" /> },
+  ];
+
+  const quickActions = [
+    { label: "Manage Employee", icon: <PlusCircle size={18} /> },
+    { label: "Approve Leave", icon: <CheckCircle size={18} /> },
+    //{ label: "Upload Document", icon: <Upload size={18} /> },
+    { label: "View Training Status", icon: <GraduationCap size={18} /> },
+  ];
+
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              pages/index.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      <Head>
+        <title>BITS | Employee Management System</title>
+      </Head>
+
+      <div>
+        <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 text-gray-800 transition-colors duration-500">
+          {/* Header */}
+          
+<header className="flex justify-between items-center p-6 bg-white shadow-md">
+  <div className="flex items-center gap-3">
+    <img src="/logo2.png" alt="Company Logo" className="h-10 w-10 object-contain" />
+    <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+  </div>
+  <nav className="space-x-6 font-medium hidden sm:flex">
+  <a href="/login" className="hover:text-blue-600">Employees</a>
+  <a href="/uploaddocument" className="hover:text-blue-600">Attendance</a>
+  <a href="/leave" className="hover:text-blue-600">Leave</a>
+  <a href="/AnnouncementPage" className="hover:text-blue-600">Payroll</a>
+</nav>
+  <div className="flex items-center gap-4">
+    <button className="text-xl">🔔</button>
+    <button className="text-xl">👤</button>
+  </div>
+</header>
+
+
+          {/* Dashboard Overview Cards */}
+          <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 p-6">
+            {cardData.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-white shadow-md rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300"
+              >
+                <div className="flex justify-end">{item.icon}</div>
+                <div className="text-3xl font-bold">{item.count}</div>
+                <div className="mt-2 text-gray-600">{item.label}</div>
+              </div>
+            ))}
+          </section>
+
+          {/* Main Grid Sections */}
+          <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+            {/* Left Column */}
+            <div className="space-y-6 lg:col-span-2">
+              {/* Leave Requests */}
+              <div className="bg-white p-6 rounded-xl shadow-md">
+                <h2 className="text-lg font-semibold mb-4">Leave Requests</h2>
+                <ul className="space-y-2">
+                  <li className="flex justify-between">
+                    <span>Ravi Kumar - 3 Days</span>
+                    <span className="text-sm text-gray-500">Medical Leave</span>
+                  </li>
+                  <li className="flex justify-between">
+                    <span>Neha Singh - 1 Day</span>
+                    <span className="text-sm text-gray-500">Personal</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* New Employees */}
+              <div className="bg-white p-6 rounded-xl shadow-md">
+                <h2 className="text-lg font-semibold mb-4">New Employees</h2>
+                <ul className="space-y-2">
+                  <li>Rahul Sharma - Developer</li>
+                  <li>Priya Mehta - HR</li>
+                </ul>
+              </div>
+
+              {/* Training Status */}
+              <div className="bg-white p-6 rounded-xl shadow-md">
+                <h2 className="text-lg font-semibold mb-4">Training Status</h2>
+                <div className="flex items-end gap-4 h-32">
+                  <div className="w-6 bg-blue-500 h-3/4 rounded"></div>
+                  <div className="w-6 bg-green-500 h-1/2 rounded"></div>
+                  <div className="w-6 bg-yellow-500 h-1/4 rounded"></div>
+                </div>
+                <p className="mt-4 text-sm text-gray-500">Training completion status.</p>
+              </div>
+
+              {/* Alerts */}
+              <div className="bg-white p-6 rounded-xl shadow-md">
+                <h2 className="text-lg font-semibold mb-4">Alerts</h2>
+                <ul className="space-y-2 text-sm text-red-600">
+                  <li>• Aadhar documents expiring soon.</li>
+                  <li>• Employee contract renewal pending.</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Right Column: Quick Actions */}
+            <div className="bg-white p-6 rounded-xl shadow-md space-y-4">
+              <h2 className="text-lg font-semibold">Quick Actions</h2>
+              {quickActions.map((action, i) => (
+                <button
+                  key={i}
+                  className="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded flex items-center justify-center gap-2 transition"
+                >
+                  {action.icon}
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          </section>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+    </>
   );
 }
